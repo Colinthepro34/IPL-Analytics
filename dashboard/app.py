@@ -95,11 +95,22 @@ st.markdown("""
     [data-testid="stMetricLabel"] {
         color: #94a3b8 !important;
     }
-    /* Button Styling to look like tabs */
+/* 6. BUTTONS */
     .stButton button {
         width: 100%;
         border-radius: 5px;
         font-weight: bold;
+        background-color: #1e293b !important;
+        color: #94a3b8 !important;
+        border: 1px solid #334155 !important;
+    }
+    .stButton button:hover {
+        border-color: #F9CD05 !important;
+        color: #F9CD05 !important;
+    }
+    .stButton button:focus, .stButton button:active {
+        background-color: #F9CD05 !important;
+        color: #0f172a !important;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -154,16 +165,13 @@ with st.sidebar:
         # Default to latest year if not set
         if 'selected_year' not in st.session_state:
             st.session_state.selected_year = sorted(df['season'].unique(), reverse=True)[0]
-            
+        st.markdown("### Select Season")
         selected_year = st.selectbox(
-            "Select Season", 
-            sorted(df['season'].unique(), reverse=True),
+            label="",
+            options=sorted(df['season'].dropna().unique(), reverse=True),
             index=0,
-            key='season_selector'
-        )
-        
-        # If user picks a season, switch view back to Standings (unless they just clicked Overall)
-        # Note: In Streamlit this logic can be tricky, so we let the user navigate explicitly.
+            key="season_selector"
+            )
         season_data = df[df['season'] == selected_year]
     else:
         st.error("No data available.")
@@ -257,10 +265,8 @@ else:
 
     with col_nav1:
         st.button("STANDINGS", use_container_width=True, on_click=set_view, args=('Standings',))
-
     with col_nav2:
         st.button("ORANGE CAP", use_container_width=True, on_click=set_view, args=('Batting',))
-
     with col_nav3:
         st.button("PURPLE CAP", use_container_width=True, on_click=set_view, args=('Bowling',))
 
